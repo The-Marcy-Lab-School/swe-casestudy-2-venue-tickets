@@ -64,8 +64,7 @@ def register(venue):
     except ValueError as error:
         print(error)
         return
-    if attendee is not None:
-        print(f'Welcome, {attendee.name}!')
+    print(f'Welcome, {attendee.name}!')
 
 
 def book_ticket(venue, today):
@@ -75,9 +74,12 @@ def book_ticket(venue, today):
     event = choose_event(venue, today)
     if event is None:
         return
-    reservation = venue.book(attendee, event, today)
-    if reservation is not None:
-        print(f'Booked! Pay for reservation #{reservation.number} to confirm it.')
+    try:
+        reservation = venue.book(attendee, event, today)
+    except ValueError as error:
+        print(error)
+        return
+    print(f'Booked! Pay for reservation #{reservation.number} to confirm it.')
 
 
 # pay(), check_in(), and refund() each print why a refused action was refused,
