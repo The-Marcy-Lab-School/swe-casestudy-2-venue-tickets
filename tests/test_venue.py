@@ -112,14 +112,14 @@ def test_a_refund_after_the_window_closes_is_refused_and_changes_nothing(venue, 
     assert capsys.readouterr().out == 'Refunds for Friday Night Jazz are closed.\n'
 
 
-def test_refunding_an_unpaid_reservation_is_refused(venue, jordan, pottery, today, capsys):
+def test_refunding_an_unpaid_reservation_is_refused(venue, jordan, pottery, today):
     reservation = venue.reservations_for(jordan)[0]
     assert reservation.event == pottery
 
-    venue.refund(reservation, today)
+    with pytest.raises(ValueError):
+        venue.refund(reservation, today)
 
     assert reservation.status == 'reserved'
-    assert capsys.readouterr().out == 'Reservation must be paid in order to use refund.\n'
 
 
 def test_reservations_for_returns_only_that_attendees_reservations(venue, maya, jordan):

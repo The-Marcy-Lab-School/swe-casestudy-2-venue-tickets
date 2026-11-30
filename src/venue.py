@@ -103,7 +103,8 @@ class Venue:
     def refund(self, reservation, today):
         # The refund window is a venue rule that depends on today's date, so the
         # venue checks it before asking the reservation to change its status.
-        # The reservation's own guard then checks that it has been paid.
+        # The reservation's own guard then checks that it has been paid, and
+        # raises a ValueError if it has not.
         if not reservation.event.can_refund(today):
             print(f'Refunds for {reservation.event.name} are closed.')
             return
